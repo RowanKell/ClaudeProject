@@ -1,0 +1,35 @@
+# Sports Ad Blocker Configuration
+
+# Screen capture settings
+capture:
+  fps: 2  # Frames per second to analyze (lower = less CPU)
+  region: null  # Auto-detect video region, or set [x, y, width, height]
+
+# ML Model settings
+model:
+  type: "cnn"  # Options: cnn, simple
+  path: "models/ad_detector.h5"
+  confidence_threshold: 0.7
+  input_size: [224, 224]  # Image size for model input
+
+# Overlay settings
+overlay:
+  color: [0, 0, 0]  # RGB for black box
+  opacity: 1.0  # 0.0 to 1.0
+
+# Audio settings
+audio:
+  mute_method: "tab"  # Options: tab, system
+  unmute_delay: 0.5  # Seconds to wait before unmuting
+
+# Sports settings
+sports:
+  - baseball
+  - football
+  - basketball
+
+# Training mode
+training:
+  data_dir: "data/training"
+  capture_interval: 1.0  # Seconds between captures
+  image_format: "jpg"
